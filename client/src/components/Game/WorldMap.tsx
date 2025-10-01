@@ -30,7 +30,7 @@ export default function WorldMap() {
 
   return (
     <group>
-      {/* Magical ground */}
+      {/* Circuit board ground */}
       <mesh
         ref={groundRef}
         rotation={[-Math.PI / 2, 0, 0]}
@@ -39,21 +39,23 @@ export default function WorldMap() {
       >
         <primitive object={groundGeometry} />
         <meshStandardMaterial
-          color="#1a1f3a"
+          color="#0d3320"
           wireframe={false}
-          emissive="#0a0e27"
-          emissiveIntensity={0.2}
+          emissive="#052612"
+          emissiveIntensity={0.3}
+          roughness={0.8}
+          metalness={0.2}
         />
       </mesh>
 
-      {/* Path connecting stations */}
+      {/* Electrical wire paths connecting stations */}
       {stations.map((station, index) => {
         if (index === stations.length - 1) return null;
         const nextStation = stations[index + 1];
         const start = new THREE.Vector3(...station.position);
         const end = new THREE.Vector3(...nextStation.position);
         const mid = new THREE.Vector3().lerpVectors(start, end, 0.5);
-        mid.y += 1;
+        mid.y += 0.3; // Lower arc for wire effect
         
         const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
         const points = curve.getPoints(50).map(p => [p.x, p.y, p.z] as [number, number, number]);
@@ -62,10 +64,10 @@ export default function WorldMap() {
           <Line
             key={`path-${station.id}`}
             points={points}
-            color="#6366f1"
-            opacity={0.3}
+            color="#fbbf24"
+            opacity={0.6}
             transparent
-            lineWidth={1}
+            lineWidth={2}
           />
         );
       })}

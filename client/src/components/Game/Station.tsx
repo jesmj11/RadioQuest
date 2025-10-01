@@ -43,21 +43,33 @@ export default function Station({ station }: StationProps) {
 
   return (
     <group position={station.position}>
-      {/* Outer glow ring for unlocked stations */}
+      {/* Electrical arc ring for unlocked stations */}
       {isUnlocked && (
         <mesh ref={ringRef} rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.5, 0.1, 16, 32]} />
+          <torusGeometry args={[1.5, 0.08, 8, 32]} />
           <meshStandardMaterial
             color={station.color}
             emissive={station.color}
-            emissiveIntensity={hovered ? 1 : 0.5}
+            emissiveIntensity={hovered ? 2 : 1.2}
             transparent
-            opacity={0.6}
+            opacity={0.8}
           />
         </mesh>
       )}
 
-      {/* Main station crystal */}
+      {/* Circuit board base */}
+      <mesh position={[0, -0.5, 0]} rotation={[0, Math.PI / 4, 0]}>
+        <boxGeometry args={[2.5, 0.1, 2.5]} />
+        <meshStandardMaterial
+          color="#1a4d2e"
+          emissive={isLocked ? "#0f1f17" : "#1a4d2e"}
+          emissiveIntensity={0.3}
+          roughness={0.7}
+          metalness={0.3}
+        />
+      </mesh>
+
+      {/* Main electrical component (resistor/capacitor style) */}
       <mesh
         ref={meshRef}
         onClick={handleClick}
@@ -65,20 +77,52 @@ export default function Station({ station }: StationProps) {
         onPointerOut={() => setHovered(false)}
         castShadow
       >
-        <octahedronGeometry args={[1, 0]} />
+        <cylinderGeometry args={[0.4, 0.4, 1.5, 16]} />
         <meshStandardMaterial
           color={isLocked ? "#4b5563" : station.color}
           emissive={isLocked ? "#1f2937" : station.color}
-          emissiveIntensity={hovered && isUnlocked ? 1 : 0.3}
-          roughness={0.2}
-          metalness={0.8}
+          emissiveIntensity={hovered && isUnlocked ? 2 : 0.8}
+          roughness={0.3}
+          metalness={0.9}
         />
       </mesh>
 
+      {/* Metal contact points (top and bottom) */}
+      <mesh position={[0, 0.8, 0]}>
+        <cylinderGeometry args={[0.45, 0.45, 0.1, 16]} />
+        <meshStandardMaterial color="#c0c0c0" metalness={1} roughness={0.2} />
+      </mesh>
+      <mesh position={[0, -0.8, 0]}>
+        <cylinderGeometry args={[0.45, 0.45, 0.1, 16]} />
+        <meshStandardMaterial color="#c0c0c0" metalness={1} roughness={0.2} />
+      </mesh>
+
+      {/* Color bands (like resistor bands) */}
+      {isUnlocked && (
+        <>
+          <mesh position={[0, 0.3, 0]}>
+            <cylinderGeometry args={[0.42, 0.42, 0.15, 16]} />
+            <meshStandardMaterial
+              color={station.color}
+              emissive={station.color}
+              emissiveIntensity={0.5}
+            />
+          </mesh>
+          <mesh position={[0, -0.3, 0]}>
+            <cylinderGeometry args={[0.42, 0.42, 0.15, 16]} />
+            <meshStandardMaterial
+              color={station.color}
+              emissive={station.color}
+              emissiveIntensity={0.5}
+            />
+          </mesh>
+        </>
+      )}
+
       {/* Lock icon for locked stations */}
       {isLocked && (
-        <mesh position={[0, 1.5, 0]}>
-          <boxGeometry args={[0.5, 0.6, 0.2]} />
+        <mesh position={[0, 1.2, 0]}>
+          <boxGeometry args={[0.4, 0.5, 0.2]} />
           <meshStandardMaterial color="#9ca3af" />
         </mesh>
       )}
