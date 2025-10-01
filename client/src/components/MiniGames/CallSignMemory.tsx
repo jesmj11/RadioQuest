@@ -9,7 +9,7 @@ import { Radio as RadioIcon } from "lucide-react";
 
 export default function CallSignMemory() {
   const { returnToWorldMap } = useGameState();
-  const { addXP } = useProgress();
+  const { addXP, incrementMiniGameStat } = useProgress();
   const { playHit, playSuccess } = useAudio();
 
   const phonetics: { [key: string]: string } = useMemo(() => ({
@@ -49,6 +49,7 @@ export default function CallSignMemory() {
       playSuccess();
       setScore(score + 1);
       setFeedback("correct");
+      incrementMiniGameStat("callsign");
       setTimeout(() => {
         setCurrentCallSign(generateCallSign());
         setUserInput("");

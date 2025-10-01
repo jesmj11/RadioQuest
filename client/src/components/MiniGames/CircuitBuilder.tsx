@@ -16,7 +16,7 @@ interface CircuitComponent {
 
 export default function CircuitBuilder() {
   const { returnToWorldMap } = useGameState();
-  const { addXP } = useProgress();
+  const { addXP, incrementMiniGameStat } = useProgress();
   const { playSuccess } = useAudio();
 
   const components: CircuitComponent[] = useMemo(() => [
@@ -49,6 +49,7 @@ export default function CircuitBuilder() {
     if (isValid) {
       playSuccess();
       addXP(100);
+      incrementMiniGameStat("circuit");
     }
   };
 

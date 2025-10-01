@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { getLocalStorage, setLocalStorage } from "../utils";
+import { checkAndAwardBadges } from "../utils/badgeChecker";
 
 interface ProgressState {
   xp: number;
@@ -9,12 +10,14 @@ interface ProgressState {
   completedLessons: string[];
   earnedBadges: string[];
   quizScores: { [key: string]: number };
+  miniGameStats: { [key: string]: number };
   
   addXP: (amount: number) => void;
   unlockStation: (stationId: string) => void;
   completeLesson: (lessonId: string) => void;
   earnBadge: (badgeId: string) => void;
   setQuizScore: (quizId: string, score: number) => void;
+  incrementMiniGameStat: (gameId: string) => void;
   loadProgress: () => void;
   saveProgress: () => void;
 }
@@ -37,6 +40,7 @@ export const useProgress = create<ProgressState>((set, get) => ({
   completedLessons: [],
   earnedBadges: [],
   quizScores: {},
+  miniGameStats: {},
   
   addXP: (amount) => {
     const state = get();
@@ -56,6 +60,9 @@ export const useProgress = create<ProgressState>((set, get) => ({
     
     set({ xp: newXP, level: newLevel, rank: newRank });
     get().saveProgress();
+    
+    // Check for new badges
+    checkAndAwardBadges(get(), get().earnBadge);
   },
   
   unlockStation: (stationId) => {
@@ -71,6 +78,9 @@ export const useProgress = create<ProgressState>((set, get) => ({
     if (!state.completedLessons.includes(lessonId)) {
       set({ completedLessons: [...state.completedLessons, lessonId] });
       get().saveProgress();
+      
+      // Check for new badges
+      checkAndAwardBadges(get(), get().earnBadge);
     }
   },
   
@@ -91,12 +101,33 @@ export const useProgress = create<ProgressState>((set, get) => ({
       } 
     });
     get().saveProgress();
+    
+    // Check for new badges
+    checkAndAwardBadges(get(), get().earnBadge);
+  },
+  
+  incrementMiniGameStat: (gameId) => {
+    const state = get();
+    const newCount = (state.miniGameStats[gameId] || 0) + 1;
+    set({ 
+      miniGameStats: { 
+        ...state.miniGameStats, 
+        [gameId]: newCount 
+      } 
+    });
+    get().saveProgress();
+    
+    // Check for new badges
+    checkAndAwardBadges(get(), get().earnBadge);
   },
   
   loadProgress: () => {
     const saved = getLocalStorage("radioWizardryProgress");
     if (saved) {
-      set(saved);
+      set({
+        ...saved,
+        miniGameStats: saved.miniGameStats || {}, // Default missing stats
+      });
     }
   },
   
@@ -110,6 +141,7 @@ export const useProgress = create<ProgressState>((set, get) => ({
       completedLessons: state.completedLessons,
       earnedBadges: state.earnedBadges,
       quizScores: state.quizScores,
+      miniGameStats: state.miniGameStats,
     });
   },
 }));

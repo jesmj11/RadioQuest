@@ -60,6 +60,14 @@ export default function FrequencyMatch() {
   const handleComplete = () => {
     const xpReward = Math.floor((score / frequencies.length) * 100);
     addXP(xpReward);
+    
+    // Award badge if 100% accuracy - calculate from current state
+    const finalAccuracy = attempts > 0 ? Math.round((score / attempts) * 100) : 0;
+    if (finalAccuracy === 100 && score === frequencies.length) {
+      const { earnBadge } = useProgress.getState();
+      earnBadge("frequency_wizard");
+    }
+    
     returnToWorldMap();
   };
 
