@@ -83,8 +83,8 @@ export default function Station({ station }: StationProps) {
         </mesh>
       )}
 
-      {/* Station name */}
-      <Text
+      {/* Station name - removed Text component temporarily */}
+      {/* <Text
         position={[0, -2, 0]}
         fontSize={0.3}
         color={isLocked ? "#9ca3af" : "#e5e7eb"}
@@ -93,10 +93,10 @@ export default function Station({ station }: StationProps) {
         font="/fonts/inter.json"
       >
         {station.name}
-      </Text>
+      </Text> */}
 
-      {/* XP requirement for locked stations */}
-      {isLocked && (
+      {/* XP requirement for locked stations - removed Text component temporarily */}
+      {/* {isLocked && (
         <Text
           position={[0, -2.5, 0]}
           fontSize={0.2}
@@ -107,7 +107,7 @@ export default function Station({ station }: StationProps) {
         >
           {station.unlockRequirement} XP Required
         </Text>
-      )}
+      )} */}
     </group>
   );
 }
