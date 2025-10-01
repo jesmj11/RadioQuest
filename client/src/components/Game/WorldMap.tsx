@@ -78,17 +78,6 @@ export default function WorldMap() {
 
       {/* Particle effects */}
       <ParticleEffects />
-
-      {/* Title text */}
-      <Text
-        position={[0, 8, -5]}
-        fontSize={1.5}
-        color="#a78bfa"
-        anchorX="center"
-        anchorY="middle"
-      >
-        Radio Wizardry
-      </Text>
     </group>
   );
 }
