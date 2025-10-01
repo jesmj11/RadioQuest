@@ -1,7 +1,7 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { Text } from "@react-three/drei";
+import { Text, Line } from "@react-three/drei";
 import { stations } from "../../data/stations";
 import Station from "./Station";
 import ParticleEffects from "./ParticleEffects";
@@ -57,13 +57,17 @@ export default function WorldMap() {
         mid.y += 1;
         
         const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-        const points = curve.getPoints(50);
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const points = curve.getPoints(50).map(p => [p.x, p.y, p.z] as [number, number, number]);
         
         return (
-          <line key={`path-${station.id}`} geometry={geometry}>
-            <lineBasicMaterial color="#6366f1" opacity={0.3} transparent />
-          </line>
+          <Line
+            key={`path-${station.id}`}
+            points={points}
+            color="#6366f1"
+            opacity={0.3}
+            transparent
+            lineWidth={1}
+          />
         );
       })}
 
