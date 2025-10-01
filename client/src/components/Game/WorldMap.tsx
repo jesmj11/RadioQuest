@@ -86,7 +86,6 @@ export default function WorldMap() {
         color="#a78bfa"
         anchorX="center"
         anchorY="middle"
-        font="/fonts/inter.json"
       >
         Radio Wizardry
       </Text>
