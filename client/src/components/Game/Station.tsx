@@ -1,7 +1,7 @@
 import { useRef, useState, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { Text } from "@react-three/drei";
+import { Html } from "@react-three/drei";
 import { useGameState } from "../../lib/stores/useGameState";
 import { useProgress } from "../../lib/stores/useProgress";
 import type { Station as StationType } from "../../data/stations";
@@ -83,31 +83,38 @@ export default function Station({ station }: StationProps) {
         </mesh>
       )}
 
-      {/* Station name - removed Text component temporarily */}
-      {/* <Text
-        position={[0, -2, 0]}
-        fontSize={0.3}
-        color={isLocked ? "#9ca3af" : "#e5e7eb"}
-        anchorX="center"
-        anchorY="middle"
-        font="/fonts/inter.json"
-      >
-        {station.name}
-      </Text> */}
+      {/* Station name using HTML overlay */}
+      <Html position={[0, -2, 0]} center>
+        <div style={{
+          color: isLocked ? "#9ca3af" : "#e5e7eb",
+          fontSize: "14px",
+          fontWeight: "bold",
+          textAlign: "center",
+          whiteSpace: "nowrap",
+          pointerEvents: "none",
+          userSelect: "none",
+          textShadow: "0 0 10px rgba(0,0,0,0.8)"
+        }}>
+          {station.name}
+        </div>
+      </Html>
 
-      {/* XP requirement for locked stations - removed Text component temporarily */}
-      {/* {isLocked && (
-        <Text
-          position={[0, -2.5, 0]}
-          fontSize={0.2}
-          color="#6b7280"
-          anchorX="center"
-          anchorY="middle"
-          font="/fonts/inter.json"
-        >
-          {station.unlockRequirement} XP Required
-        </Text>
-      )} */}
+      {/* XP requirement for locked stations */}
+      {isLocked && (
+        <Html position={[0, -2.8, 0]} center>
+          <div style={{
+            color: "#6b7280",
+            fontSize: "11px",
+            textAlign: "center",
+            whiteSpace: "nowrap",
+            pointerEvents: "none",
+            userSelect: "none",
+            textShadow: "0 0 8px rgba(0,0,0,0.8)"
+          }}>
+            {station.unlockRequirement} XP Required
+          </div>
+        </Html>
+      )}
     </group>
   );
 }

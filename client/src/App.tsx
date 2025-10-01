@@ -25,8 +25,6 @@ function App() {
   const { user, loading, checkAuth } = useAuth();
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
 
-  console.log("App render - gamePhase:", gamePhase, "user:", user, "loading:", loading);
-
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);

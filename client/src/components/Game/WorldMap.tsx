@@ -7,7 +7,6 @@ import Station from "./Station";
 import ParticleEffects from "./ParticleEffects";
 
 export default function WorldMap() {
-  console.log("WorldMap rendering, stations:", stations.length);
   const groundRef = useRef<THREE.Mesh>(null);
   
   const groundGeometry = useMemo(() => new THREE.PlaneGeometry(50, 50, 32, 32), []);
