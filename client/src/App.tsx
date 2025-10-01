@@ -1,8 +1,9 @@
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import "@fontsource/inter";
 import { useGameState } from "./lib/stores/useGameState";
 import { useProgress } from "./lib/stores/useProgress";
+import { useAuth } from "./lib/stores/useAuth";
 import MainMenu from "./components/UI/MainMenu";
 import WorldMap from "./components/Game/WorldMap";
 import Lights from "./components/Game/Lights";
@@ -14,16 +15,50 @@ import FrequencyMatch from "./components/MiniGames/FrequencyMatch";
 import CircuitBuilder from "./components/MiniGames/CircuitBuilder";
 import CallSignMemory from "./components/MiniGames/CallSignMemory";
 import RegulationQuiz from "./components/MiniGames/RegulationQuiz";
+import { Login } from "./components/Auth/Login";
+import { Signup } from "./components/Auth/Signup";
 import { motion, AnimatePresence } from "framer-motion";
 
 function App() {
   const { gamePhase, currentMiniGame } = useGameState();
   const { loadProgress } = useProgress();
+  const { user, loading, checkAuth } = useAuth();
+  const [authMode, setAuthMode] = useState<"login" | "signup">("login");
 
   useEffect(() => {
-    // Load saved progress on mount
-    loadProgress();
-  }, [loadProgress]);
+    checkAuth();
+  }, [checkAuth]);
+
+  useEffect(() => {
+    if (user) {
+      loadProgress();
+    }
+  }, [user, loadProgress]);
+
+  if (loading) {
+    return (
+      <div style={{ 
+        width: '100vw', 
+        height: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        color: 'white',
+        fontSize: '1.5rem'
+      }}>
+        Loading...
+      </div>
+    );
+  }
+
+  if (!user) {
+    return authMode === "login" ? (
+      <Login onSwitchToSignup={() => setAuthMode("signup")} />
+    ) : (
+      <Signup onSwitchToLogin={() => setAuthMode("login")} />
+    );
+  }
 
   return (
     <div style={{ width: '100vw', height: '100vh', position: 'relative', overflow: 'hidden', background: 'linear-gradient(to bottom, #0a0e27 0%, #1a1f3a 100%)' }}>

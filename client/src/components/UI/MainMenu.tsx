@@ -1,15 +1,32 @@
 import { motion } from "framer-motion";
 import { useGameState } from "../../lib/stores/useGameState";
+import { useAuth } from "../../lib/stores/useAuth";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 
 export default function MainMenu() {
   const { startGame } = useGameState();
+  const { user, logout } = useAuth();
 
   return (
     <div className="w-full h-full flex items-center justify-center p-4" style={{ 
       background: 'linear-gradient(to bottom, #0a0e27 0%, #1a1f3a 100%)'
     }}>
+      <div className="absolute top-4 right-4 flex items-center gap-4">
+        <div className="text-purple-300 text-sm">
+          Welcome, <span className="font-semibold">{user?.username}</span>
+          {user?.role && <span className="ml-2 px-2 py-1 bg-purple-900/40 rounded text-xs">{user.role}</span>}
+        </div>
+        <Button
+          onClick={logout}
+          variant="outline"
+          size="sm"
+          className="border-purple-500/30 text-purple-300 hover:bg-purple-900/20"
+        >
+          Logout
+        </Button>
+      </div>
+
       <Card className="max-w-2xl w-full bg-gray-900/90 border-purple-500/30 backdrop-blur-sm">
         <div className="p-8 space-y-6">
           <motion.div

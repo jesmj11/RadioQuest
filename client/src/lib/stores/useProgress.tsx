@@ -1,5 +1,4 @@
 import { create } from "zustand";
-import { getLocalStorage, setLocalStorage } from "../utils";
 import { checkAndAwardBadges } from "../utils/badgeChecker";
 
 interface ProgressState {
@@ -18,8 +17,8 @@ interface ProgressState {
   earnBadge: (badgeId: string) => void;
   setQuizScore: (quizId: string, score: number) => void;
   incrementMiniGameStat: (gameId: string) => void;
-  loadProgress: () => void;
-  saveProgress: () => void;
+  loadProgress: () => Promise<void>;
+  saveProgress: () => Promise<void>;
 }
 
 const RANKS = [
@@ -121,27 +120,48 @@ export const useProgress = create<ProgressState>((set, get) => ({
     checkAndAwardBadges(get(), get().earnBadge);
   },
   
-  loadProgress: () => {
-    const saved = getLocalStorage("radioWizardryProgress");
-    if (saved) {
-      set({
-        ...saved,
-        miniGameStats: saved.miniGameStats || {}, // Default missing stats
-      });
+  loadProgress: async () => {
+    try {
+      const response = await fetch("/api/progress");
+      if (response.ok) {
+        const data = await response.json();
+        if (data.progress) {
+          set({
+            xp: data.progress.xp,
+            level: data.progress.level,
+            rank: data.progress.rank,
+            unlockedStations: data.progress.unlockedStations,
+            completedLessons: data.progress.completedLessons,
+            earnedBadges: data.progress.earnedBadges,
+            quizScores: data.progress.quizScores || {},
+            miniGameStats: data.progress.miniGameStats || {},
+          });
+        }
+      }
+    } catch (error) {
+      console.error("Failed to load progress:", error);
     }
   },
   
-  saveProgress: () => {
+  saveProgress: async () => {
     const state = get();
-    setLocalStorage("radioWizardryProgress", {
-      xp: state.xp,
-      level: state.level,
-      rank: state.rank,
-      unlockedStations: state.unlockedStations,
-      completedLessons: state.completedLessons,
-      earnedBadges: state.earnedBadges,
-      quizScores: state.quizScores,
-      miniGameStats: state.miniGameStats,
-    });
+    try {
+      await fetch("/api/progress", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          xp: state.xp,
+          level: state.level,
+          rank: state.rank,
+          unlockedStations: state.unlockedStations,
+          completedLessons: state.completedLessons,
+          earnedBadges: state.earnedBadges,
+          quizScores: state.quizScores,
+          miniGameStats: state.miniGameStats,
+        }),
+      });
+    } catch (error) {
+      console.error("Failed to save progress:", error);
+    }
   },
 }));
