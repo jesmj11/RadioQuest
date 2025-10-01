@@ -13,38 +13,43 @@ export const lessons: Lesson[] = [
   {
     id: "intro1",
     stationId: "station0",
-    title: "How This Course Works",
+    title: "Welcome to Amateur Radio",
     content: [
-      "Welcome to Radio Wizardry! This gamified course will guide you through everything you need to pass the FCC Technician exam.",
-      "Progress through magical stations, each teaching a different aspect of ham radio.",
-      "Complete lessons to earn XP, unlock badges, and advance your rank from Signal Scout to Frequency Mage!",
-      "Play mini-games to reinforce what you've learned and have fun while studying."
+      "Welcome to Radio Wizardry! Amateur Radio (also called 'ham radio') is a hobby that lets you communicate wirelessly around the world.",
+      "With a ham radio license, you can talk to people across town, across the country, or even across the globe!",
+      "Ham radio operators help during emergencies, experiment with technology, make friends worldwide, and have fun.",
+      "The FCC (Federal Communications Commission) regulates amateur radio in the United States and issues licenses to qualified operators.",
+      "There are three license classes: Technician (entry level), General (intermediate), and Amateur Extra (highest level).",
+      "This course will prepare you for the Technician exam - your first step into the exciting world of ham radio!"
     ],
     xpReward: 50,
   },
   {
     id: "intro2",
     stationId: "station0",
-    title: "Preparing for the Exam",
+    title: "What is a Call Sign?",
     content: [
-      "The FCC Technician exam has 35 multiple-choice questions - you need 26 correct (74%) to pass.",
-      "Questions come from a public question pool of about 400 questions, organized by topic.",
-      "This course covers all exam topics: FCC rules, operating procedures, electronics, safety, and radio fundamentals.",
-      "Practice with real exam questions in the Grand Examination Hall to build confidence!"
+      "Every licensed ham radio operator receives a unique call sign from the FCC - this is your radio identity!",
+      "U.S. call signs start with the letters K, N, W, or AA-AL. For example: W1AW, K6ABC, N2MH.",
+      "When you talk on the radio, you must identify yourself by your call sign at the beginning and end of each conversation.",
+      "You must also identify at least every 10 minutes during a conversation.",
+      "Your call sign is yours to keep for life (with renewal every 10 years), and other operators will recognize you by it.",
+      "Think of it like your username, but for radio waves!"
     ],
     xpReward: 50,
   },
   {
     id: "intro3",
     stationId: "station0",
-    title: "Ready to Test Your Knowledge?",
+    title: "Getting Your License",
     content: [
-      "All exam questions come from the official FCC Question Pool, updated every 4 years.",
-      "Questions are organized with ID codes like T1A01, T2B03, etc. - T for Technician, then subelement and question number.",
-      "The pool is publicly available, so you can study the exact questions that will appear on your exam!",
-      "Now it's time to try your first quiz! You'll answer multiple-choice questions to test what you've learned.",
-      "Answer correctly to earn XP and unlock new stations. Don't worry - you can always review lessons and try again!",
-      "Click 'Next' to start the Introduction Quiz and put your knowledge to the test!"
+      "To get your Technician license, you must pass a 35-question multiple-choice exam with a score of 74% or better (26 correct).",
+      "The exam costs $15 and is administered by volunteer examiners (VEs) at test sessions held regularly across the country.",
+      "No Morse code required! The code requirement was eliminated in 2007.",
+      "Once you pass, the FCC typically issues your license within a week, and you can start transmitting immediately!",
+      "Your license is valid for 10 years and can be renewed for free.",
+      "This course covers ALL topics on the exam: rules, operating procedures, electronics basics, safety, and radio wave fundamentals.",
+      "Ready to learn? The quiz at the end will test your understanding of these introduction concepts!"
     ],
     xpReward: 50,
   },
