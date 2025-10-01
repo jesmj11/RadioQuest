@@ -37,12 +37,14 @@ export const lessons: Lesson[] = [
   {
     id: "intro3",
     stationId: "station0",
-    title: "The Question Pool Reference",
+    title: "Ready to Test Your Knowledge?",
     content: [
       "All exam questions come from the official FCC Question Pool, updated every 4 years.",
       "Questions are organized with ID codes like T1A01, T2B03, etc. - T for Technician, then subelement and question number.",
       "The pool is publicly available, so you can study the exact questions that will appear on your exam!",
-      "This course uses real questions from the current pool to prepare you thoroughly."
+      "Now it's time to try your first quiz! You'll answer multiple-choice questions to test what you've learned.",
+      "Answer correctly to earn XP and unlock new stations. Don't worry - you can always review lessons and try again!",
+      "Click 'Next' to start the Introduction Quiz and put your knowledge to the test!"
     ],
     xpReward: 50,
   },
