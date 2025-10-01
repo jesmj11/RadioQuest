@@ -104,7 +104,7 @@ export class DatabaseStorage implements IStorage {
           xp: progress.xp || 0,
           level: progress.level || 1,
           rank: progress.rank || "Signal Scout",
-          unlockedStations: progress.unlockedStations || ["station1"],
+          unlockedStations: progress.unlockedStations || ["station0"],
           completedLessons: progress.completedLessons || [],
           earnedBadges: progress.earnedBadges || [],
           quizScores: progress.quizScores || {},

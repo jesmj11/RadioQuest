@@ -9,6 +9,44 @@ export interface Lesson {
 }
 
 export const lessons: Lesson[] = [
+  // Introduction Portal
+  {
+    id: "intro1",
+    stationId: "station0",
+    title: "How This Course Works",
+    content: [
+      "Welcome to Radio Wizardry! This gamified course will guide you through everything you need to pass the FCC Technician exam.",
+      "Progress through magical stations, each teaching a different aspect of ham radio.",
+      "Complete lessons to earn XP, unlock badges, and advance your rank from Signal Scout to Frequency Mage!",
+      "Play mini-games to reinforce what you've learned and have fun while studying."
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "intro2",
+    stationId: "station0",
+    title: "Preparing for the Exam",
+    content: [
+      "The FCC Technician exam has 35 multiple-choice questions - you need 26 correct (74%) to pass.",
+      "Questions come from a public question pool of about 400 questions, organized by topic.",
+      "This course covers all exam topics: FCC rules, operating procedures, electronics, safety, and radio fundamentals.",
+      "Practice with real exam questions in the Grand Examination Hall to build confidence!"
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "intro3",
+    stationId: "station0",
+    title: "The Question Pool Reference",
+    content: [
+      "All exam questions come from the official FCC Question Pool, updated every 4 years.",
+      "Questions are organized with ID codes like T1A01, T2B03, etc. - T for Technician, then subelement and question number.",
+      "The pool is publicly available, so you can study the exact questions that will appear on your exam!",
+      "This course uses real questions from the current pool to prepare you thoroughly."
+    ],
+    xpReward: 50,
+  },
+
   // Tower of Radio Waves
   {
     id: "waves1",
@@ -47,6 +85,19 @@ export const lessons: Lesson[] = [
       "VHF and UHF are mostly line-of-sight, meaning they work best when you can 'see' the other station.",
       "Atmospheric conditions, time of day, and solar activity all affect how far your signal travels."
     ],
+    xpReward: 50,
+  },
+  {
+    id: "waves4",
+    stationId: "station1",
+    title: "Bands, Band Plans & Privileges",
+    content: [
+      "Amateur radio frequencies are divided into 'bands' - specific ranges allocated for ham use.",
+      "Technician class has full privileges on all bands above 30 MHz (VHF/UHF): 6m, 2m, 1.25m, 70cm, and higher.",
+      "Limited HF privileges: portions of 80m, 40m, 15m, and 10m bands (CW and digital modes only on most).",
+      "Band plans suggest usage - SSB voice on upper portion of band, CW on lower, FM repeaters at band edges."
+    ],
+    diagram: "HF: 80m|40m|15m|10m → VHF: 6m|2m → UHF: 1.25m|70cm",
     xpReward: 50,
   },
   
@@ -90,62 +141,37 @@ export const lessons: Lesson[] = [
     xpReward: 50,
     circuitKitMission: "Measure the power consumption of your LED circuit. Calculate watts using voltage and current!"
   },
-
-  // Safety Fortress
   {
-    id: "safety1",
-    stationId: "station3",
-    title: "Electrical Safety First",
+    id: "circuit4",
+    stationId: "station2",
+    title: "Transistors and Active Components",
     content: [
-      "Always disconnect power before working on equipment!",
-      "Use insulated tools and wear safety glasses when working with circuits.",
-      "Never work on equipment during a thunderstorm - lightning can travel through antennas.",
-      "Keep one hand in your pocket when working on high voltage to prevent current across your heart."
+      "Transistors are semiconductor devices that can amplify signals or act as switches.",
+      "The three terminals are: Base (control), Collector, and Emitter.",
+      "Small current at the base controls larger current between collector and emitter - this is amplification!",
+      "Transistors are the building blocks of modern radios, used in transmitters, receivers, and power amplifiers."
     ],
-    xpReward: 50,
-  },
-  {
-    id: "safety2",
-    stationId: "station3",
-    title: "Antenna Safety",
-    content: [
-      "Keep antennas away from power lines - maintain at least one antenna length distance.",
-      "Ground your antenna system to protect against lightning and static buildup.",
-      "Be aware of RF exposure limits - maintain safe distances from operating antennas.",
-      "Use a dummy load when testing transmitters indoors to avoid excessive RF exposure."
-    ],
-    xpReward: 50,
-  },
-  {
-    id: "safety3",
-    stationId: "station3",
-    title: "RF Safety Guidelines",
-    content: [
-      "The FCC sets Maximum Permissible Exposure (MPE) limits for RF radiation.",
-      "Higher power and closer proximity mean higher exposure - maintain safe distances.",
-      "Technicians should perform station evaluations when using more than 50W ERP.",
-      "Use proper shielding and grounding to minimize RF in the shack."
-    ],
+    diagram: "Collector ↓ → [Transistor] ← Base (control) → Emitter ↓",
     xpReward: 50,
   },
 
   // Operating Chamber
   {
     id: "operating1",
-    stationId: "station4",
-    title: "Call Signs and Phonetics",
+    stationId: "station3",
+    title: "Transceiver Basics",
     content: [
-      "Every ham radio operator must have a unique call sign issued by the FCC.",
-      "US call signs start with W, K, N, or A followed by a number and letters.",
-      "Use phonetic alphabet for clarity: Alpha, Bravo, Charlie, Delta, etc.",
-      "Always identify your station every 10 minutes and at the end of a contact."
+      "A transceiver combines a transmitter and receiver in one unit - most modern radios are transceivers.",
+      "Key controls: VFO (Variable Frequency Oscillator) to change frequency, squelch to block weak signals, and volume.",
+      "Power output control adjusts transmit power - use only as much as needed for the contact.",
+      "Important: Always check you're on the correct frequency and mode before transmitting!"
     ],
-    diagram: "Example: KE0ABC = Kilo Echo Zero Alpha Bravo Charlie",
+    diagram: "Antenna ↔ [Transceiver: TX/RX] ↔ Microphone/Speaker",
     xpReward: 50,
   },
   {
     id: "operating2",
-    stationId: "station4",
+    stationId: "station3",
     title: "Making Contact",
     content: [
       "Listen before transmitting to avoid interfering with ongoing conversations.",
@@ -157,13 +183,101 @@ export const lessons: Lesson[] = [
   },
   {
     id: "operating3",
-    stationId: "station4",
+    stationId: "station3",
     title: "Repeaters and Nets",
     content: [
       "Repeaters extend the range of VHF/UHF communications by retransmitting signals.",
       "Many repeaters require a tone (CTCSS/PL) to access - check local directories.",
       "Nets are organized on-air meetings at scheduled times for specific purposes.",
       "Always leave gaps between transmissions so others can break in if needed."
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "operating4",
+    stationId: "station3",
+    title: "Operating Etiquette",
+    content: [
+      "Listen before transmitting - don't interrupt ongoing conversations.",
+      "Use the minimum power necessary to make contact (good practice and saves battery!).",
+      "Identify your station with your call sign every 10 minutes and at the end of contacts.",
+      "Be courteous, patient, and help new operators learn the ropes."
+    ],
+    xpReward: 50,
+  },
+
+  // Safety Fortress
+  {
+    id: "safety1",
+    stationId: "station4",
+    title: "Electrical Safety First",
+    content: [
+      "Always disconnect power before working on equipment!",
+      "Use insulated tools and wear safety glasses when working with circuits.",
+      "Never work on equipment during a thunderstorm - lightning can travel through antennas.",
+      "Keep one hand in your pocket when working on high voltage to prevent current across your heart."
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "safety2",
+    stationId: "station4",
+    title: "Antenna Safety",
+    content: [
+      "Keep antennas away from power lines - maintain at least one antenna length distance.",
+      "Ground your antenna system to protect against lightning and static buildup.",
+      "Be aware of RF exposure limits - maintain safe distances from operating antennas.",
+      "Use a dummy load when testing transmitters indoors to avoid excessive RF exposure."
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "safety3",
+    stationId: "station4",
+    title: "RF Safety Guidelines",
+    content: [
+      "The FCC sets Maximum Permissible Exposure (MPE) limits for RF radiation.",
+      "Higher power and closer proximity mean higher exposure - maintain safe distances.",
+      "Technicians should perform station evaluations when using more than 50W ERP.",
+      "Use proper shielding and grounding to minimize RF in the shack."
+    ],
+    xpReward: 50,
+  },
+
+  // Activity Hub
+  {
+    id: "activities1",
+    stationId: "station45",
+    title: "Emergency Communications",
+    content: [
+      "Ham radio operators provide vital emergency communications when other systems fail.",
+      "Join ARES (Amateur Radio Emergency Service) or RACES (Radio Amateur Civil Emergency Service) to serve your community.",
+      "Practice with local emergency nets and learn proper emergency traffic handling.",
+      "Your skills can save lives during disasters - be prepared!"
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "activities2",
+    stationId: "station45",
+    title: "Contests and Special Events",
+    content: [
+      "Radio contests are competitive events where operators make as many contacts as possible.",
+      "Field Day (June) is the biggest event - operate from temporary locations to practice emergency readiness.",
+      "Special event stations commemorate holidays, anniversaries, and local events.",
+      "Contests improve your operating skills and are tons of fun!"
+    ],
+    xpReward: 50,
+  },
+  {
+    id: "activities3",
+    stationId: "station45",
+    title: "Digital Modes and Satellites",
+    content: [
+      "Digital modes like FT8, PSK31, and RTTY let you communicate using your computer.",
+      "Amateur satellites (like the ISS!) provide exciting VHF/UHF communication opportunities.",
+      "Try APRS (Automatic Packet Reporting System) for position tracking and messaging.",
+      "Experiment with SSTV (Slow Scan TV) to send and receive images over radio!"
     ],
     xpReward: 50,
   },

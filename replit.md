@@ -8,6 +8,30 @@ Radio Wizardry transforms FCC Technician exam preparation into an epic quest usi
 
 ## Recent Changes (October 2025)
 
+### Course Content Expansion (Just Completed)
+- ✅ Added **Introduction Portal** (Station 0) with setup and exam prep lessons
+- ✅ Expanded **Operating Chamber** with transceiver basics lesson
+- ✅ Added **Band Plans & Privileges** lesson to Radio Waves station
+- ✅ Created **Activity Hub** station covering emergency comms, contests, and digital modes
+- ✅ Added **Transistors** lesson to Circuit Sanctuary
+- ✅ **Course now covers ALL required FCC Technician exam topics:**
+  - Introduction/Setup ✓
+  - Operating Your Radio (Transceiver, Communication, Repeaters) ✓
+  - FCC Rules & Regulations ✓  
+  - Things to Do (Activities/Special Events) ✓
+  - Wavelength, Frequency & Bands (with Band Plans) ✓
+  - Signal Propagation ✓
+  - Electronics (Components, Circuits, Transistors) ✓
+  - RF Exposure Safety ✓
+
+### Authentication System (Completed)
+- ✅ Passport.js authentication with local strategy
+- ✅ Express session management
+- ✅ Login/Signup UI components
+- ✅ User info display and logout button in main menu
+- ✅ Progress syncs with backend API
+- ✅ Protected routes requiring authentication
+
 ### Database Infrastructure (Completed)
 - ✅ Created PostgreSQL database with Drizzle ORM
 - ✅ Implemented full CRUD operations with security:

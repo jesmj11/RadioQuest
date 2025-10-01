@@ -35,7 +35,7 @@ export const useProgress = create<ProgressState>((set, get) => ({
   xp: 0,
   level: 1,
   rank: "Signal Scout",
-  unlockedStations: ["station1"], // First station always unlocked
+  unlockedStations: ["station0"], // Introduction Portal always unlocked first
   completedLessons: [],
   earnedBadges: [],
   quizScores: {},
