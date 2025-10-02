@@ -10,6 +10,31 @@ export const db = drizzle(sql);
 
 const SALT_ROUNDS = 10;
 
+// Generate a realistic ham radio call sign
+function generateCallSign(): string {
+  const prefixes = ['K', 'N', 'W'];
+  const secondaryPrefixes = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'L', 'M'];
+  const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+  const region = Math.floor(Math.random() * 10); // 0-9
+  
+  // 70% chance of simple format (K6ABC), 30% chance of format with secondary letter (KD7XYZ)
+  if (Math.random() < 0.7) {
+    // Simple format: K6ABC, N2MH, W1AW
+    const length = Math.random() < 0.5 ? 2 : 3; // 2 or 3 letters at end
+    const letters = Array.from({ length }, () => 
+      String.fromCharCode(65 + Math.floor(Math.random() * 26))
+    ).join('');
+    return `${prefix}${region}${letters}`;
+  } else {
+    // Format with secondary letter: KD7XYZ, NE4ABC
+    const secondary = secondaryPrefixes[Math.floor(Math.random() * secondaryPrefixes.length)];
+    const letters = Array.from({ length: 3 }, () => 
+      String.fromCharCode(65 + Math.floor(Math.random() * 26))
+    ).join('');
+    return `${prefix}${secondary}${region}${letters}`;
+  }
+}
+
 export interface IStorage {
   // User methods
   getUser(id: number): Promise<User | undefined>;
@@ -53,9 +78,29 @@ export class DatabaseStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const hashedPassword = await bcrypt.hash(insertUser.password, SALT_ROUNDS);
+    
+    // Generate a unique call sign for students
+    let callSign: string | undefined;
+    if (insertUser.role === 'student' || !insertUser.role) {
+      let attempts = 0;
+      const maxAttempts = 10;
+      
+      while (attempts < maxAttempts) {
+        const potentialCallSign = generateCallSign();
+        // Check if this call sign already exists
+        const existing = await db.select().from(schema.users).where(eq(schema.users.callSign, potentialCallSign));
+        if (existing.length === 0) {
+          callSign = potentialCallSign;
+          break;
+        }
+        attempts++;
+      }
+    }
+    
     const result = await db.insert(schema.users).values({
       ...insertUser,
       password: hashedPassword,
+      callSign,
     }).returning();
     return result[0];
   }

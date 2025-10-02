@@ -14,7 +14,14 @@ export default function MainMenu() {
     }}>
       <div className="absolute top-4 right-4 flex items-center gap-4">
         <div className="text-purple-300 text-sm">
-          Welcome, <span className="font-semibold">{user?.username}</span>
+          {user?.callSign ? (
+            <>
+              <span className="font-mono font-bold text-cyan-400">{user.callSign}</span>
+              <span className="ml-2 text-gray-400">({user.username})</span>
+            </>
+          ) : (
+            <span className="font-semibold">{user?.username}</span>
+          )}
           {user?.role && <span className="ml-2 px-2 py-1 bg-purple-900/40 rounded text-xs">{user.role}</span>}
         </div>
         <Button

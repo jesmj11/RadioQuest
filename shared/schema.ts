@@ -7,6 +7,7 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   email: text("email"),
+  callSign: text("call_sign").unique(),
   role: text("role").notNull().default("student"), // student or teacher
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
