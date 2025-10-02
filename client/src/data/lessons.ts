@@ -107,6 +107,48 @@ export const lessons: Lesson[] = [
     diagram: "HF: 80m|40m|15m|10m → VHF: 6m|2m → UHF: 1.25m|70cm",
     xpReward: 50,
   },
+  {
+    id: "waves5",
+    stationId: "station1",
+    title: "Antenna Fundamentals",
+    content: [
+      "Antennas convert electrical signals into radio waves (transmit) and radio waves into electrical signals (receive).",
+      "A dipole antenna is a simple wire antenna that's half a wavelength long - one of the most common designs.",
+      "Vertical antennas radiate equally in all horizontal directions - great for mobile and base stations.",
+      "Beam antennas (like Yagis) focus signals in one direction for longer distance communications.",
+      "The antenna is the most important part of your station - a good antenna makes a huge difference!"
+    ],
+    diagram: "Dipole: —·— | Vertical: | | Yagi: —·—[ ][ ]→",
+    xpReward: 50,
+  },
+  {
+    id: "waves6",
+    stationId: "station1",
+    title: "Feed Lines and Connectors",
+    content: [
+      "Feed lines (coaxial cable) carry RF energy between your radio and antenna.",
+      "Common types: RG-8X, RG-58, LMR-400. Lower loss cables are better for longer runs.",
+      "PL-259 (UHF connector) and BNC connectors are commonly used in ham radio.",
+      "Keep feed lines as short as practical to minimize signal loss.",
+      "Higher frequencies experience more loss in coax - use better cable for UHF!"
+    ],
+    diagram: "Radio ═══[Coax]═══ Antenna",
+    xpReward: 50,
+  },
+  {
+    id: "waves7",
+    stationId: "station1",
+    title: "SWR and Impedance Matching",
+    content: [
+      "SWR (Standing Wave Ratio) measures how well your antenna is matched to your transmission line.",
+      "An SWR of 1:1 is perfect, 1.5:1 or less is acceptable, above 3:1 can damage your radio.",
+      "High SWR means power is reflected back to the transmitter instead of radiating.",
+      "Use an antenna tuner or adjust antenna length to improve SWR.",
+      "Always check SWR when installing a new antenna - it's critical for proper operation!"
+    ],
+    diagram: "Low SWR →→→→ (good) | High SWR →←→← (bad)",
+    xpReward: 50,
+  },
   
   // Circuit Sanctuary
   {
@@ -159,6 +201,79 @@ export const lessons: Lesson[] = [
       "Transistors are the building blocks of modern radios, used in transmitters, receivers, and power amplifiers."
     ],
     diagram: "Collector ↓ → [Transistor] ← Base (control) → Emitter ↓",
+    xpReward: 50,
+  },
+  {
+    id: "circuit5",
+    stationId: "station2",
+    title: "How Receivers Work",
+    content: [
+      "A receiver's job is to select the desired signal and convert it to audio you can hear.",
+      "The RF amplifier boosts the weak antenna signal.",
+      "The mixer combines the incoming signal with a local oscillator to create an intermediate frequency (IF).",
+      "The IF amplifier provides most of the gain and selectivity (filtering).",
+      "The detector extracts the audio information, and the audio amplifier drives your speaker.",
+      "Superheterodyne receivers are the most common design used in ham radio!"
+    ],
+    diagram: "Antenna → RF Amp → Mixer → IF Amp → Detector → Audio Amp → Speaker",
+    xpReward: 50,
+  },
+  {
+    id: "circuit6",
+    stationId: "station2",
+    title: "How Transmitters Work",
+    content: [
+      "Transmitters convert audio into radio waves and amplify them for transmission.",
+      "The oscillator generates a stable carrier frequency.",
+      "The modulator combines your voice (audio) with the carrier wave.",
+      "Power amplifiers boost the signal to transmission power levels.",
+      "The antenna system radiates the RF energy into space.",
+      "Modern transceivers use the same circuits for both transmit and receive!"
+    ],
+    diagram: "Microphone → Modulator → Power Amp → Antenna",
+    xpReward: 50,
+  },
+  {
+    id: "circuit7",
+    stationId: "station2",
+    title: "Modulation Types - AM and FM",
+    content: [
+      "Modulation is the process of adding information (like your voice) to a radio carrier wave.",
+      "AM (Amplitude Modulation) varies the signal strength - used on shortwave and aircraft.",
+      "FM (Frequency Modulation) varies the frequency - used on VHF/UHF repeaters and FM broadcast radio.",
+      "FM has better noise immunity than AM - why it sounds clearer!",
+      "Most VHF/UHF ham operations use FM because of its clarity and simplicity."
+    ],
+    diagram: "AM: ╱╲╱╲ (amplitude varies) | FM: ≈≈≈ (frequency varies)",
+    xpReward: 50,
+  },
+  {
+    id: "circuit8",
+    stationId: "station2",
+    title: "SSB and Digital Modes",
+    content: [
+      "SSB (Single Sideband) is a form of AM that's more efficient - used on HF bands.",
+      "SSB transmits only one sideband (upper or lower), saving power and bandwidth.",
+      "CW (Continuous Wave) is Morse code transmission - the most efficient mode!",
+      "Digital modes like FT8, PSK31, and RTTY use computers to send text and data.",
+      "Each mode has advantages: SSB for voice, CW for weak signals, digital for automated contacts."
+    ],
+    diagram: "Voice: SSB | Code: CW | Computer: FT8/PSK31",
+    xpReward: 50,
+  },
+  {
+    id: "circuit9",
+    stationId: "station2",
+    title: "Filters and Bandwidth",
+    content: [
+      "Filters allow desired frequencies to pass while blocking unwanted ones.",
+      "Bandwidth is the range of frequencies a signal or filter occupies.",
+      "Narrow filters reduce interference but can affect audio quality.",
+      "SSB signals need about 2.4 kHz bandwidth, FM needs about 15 kHz.",
+      "Your receiver has adjustable IF filters to match the mode you're using.",
+      "Good filtering is essential for clear reception in crowded band conditions!"
+    ],
+    diagram: "Wide Filter: [====] | Narrow Filter: [==]",
     xpReward: 50,
   },
 
