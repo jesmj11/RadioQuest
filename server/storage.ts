@@ -63,6 +63,9 @@ export interface IStorage {
   saveExamResult(result: Omit<ExamResult, "id" | "completedAt">): Promise<ExamResult>;
   getExamResults(userId: number): Promise<ExamResult[]>;
   deleteExamResult(id: number): Promise<void>;
+  
+  // Leaderboard methods
+  getLeaderboard(): Promise<any[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -223,6 +226,41 @@ export class DatabaseStorage implements IStorage {
 
   async deleteExamResult(id: number): Promise<void> {
     await db.delete(schema.examResults).where(eq(schema.examResults.id, id));
+  }
+
+  async getLeaderboard(): Promise<any[]> {
+    // Get all students with their progress
+    const studentsWithProgress = await db
+      .select({
+        user: schema.users,
+        progress: schema.studentProgress,
+      })
+      .from(schema.users)
+      .leftJoin(schema.studentProgress, eq(schema.users.id, schema.studentProgress.userId))
+      .where(eq(schema.users.role, 'student'));
+
+    // Get exam results for each student
+    const leaderboard = await Promise.all(
+      studentsWithProgress.map(async ({ user, progress }) => {
+        const examResults = await this.getExamResults(user.id);
+        const passedExams = examResults.filter(r => r.passed).length;
+        const bestScore = examResults.length > 0 
+          ? Math.max(...examResults.map(r => r.percentage))
+          : 0;
+
+        return {
+          callSign: user.callSign || 'N/A',
+          username: user.username,
+          xp: progress?.xp || 0,
+          level: progress?.level || 1,
+          rank: progress?.rank || 'Signal Scout',
+          examsPassed: passedExams,
+          bestExamScore: bestScore,
+        };
+      })
+    );
+
+    return leaderboard;
   }
 }
 

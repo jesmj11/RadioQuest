@@ -15,12 +15,14 @@ import FrequencyMatch from "./components/MiniGames/FrequencyMatch";
 import CircuitBuilder from "./components/MiniGames/CircuitBuilder";
 import CallSignMemory from "./components/MiniGames/CallSignMemory";
 import RegulationQuiz from "./components/MiniGames/RegulationQuiz";
+import PracticeExam from "./components/PracticeExam/PracticeExam";
+import Leaderboard from "./components/UI/Leaderboard";
 import { Login } from "./components/Auth/Login";
 import { Signup } from "./components/Auth/Signup";
 import { motion, AnimatePresence } from "framer-motion";
 
 function App() {
-  const { gamePhase, currentMiniGame } = useGameState();
+  const { gamePhase, currentMiniGame, showLeaderboard, setShowLeaderboard } = useGameState();
   const { loadProgress } = useProgress();
   const { user, loading, checkAuth } = useAuth();
   const [authMode, setAuthMode] = useState<"login" | "signup">("login");
@@ -164,7 +166,24 @@ function App() {
             <RegulationQuiz />
           </motion.div>
         )}
+
+        {gamePhase === 'exam' && (
+          <motion.div
+            key="exam"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ duration: 0.3 }}
+            style={{ position: 'absolute', inset: 0, zIndex: 20 }}
+          >
+            <PracticeExam />
+          </motion.div>
+        )}
       </AnimatePresence>
+
+      {showLeaderboard && (
+        <Leaderboard onClose={() => setShowLeaderboard(false)} />
+      )}
     </div>
   );
 }
